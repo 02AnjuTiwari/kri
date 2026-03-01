@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprise Gift Nepal | Gift Delivery in Butwal</title>
+
+<!-- SEO Keywords -->
+<meta name="keywords" content="Gift delivery in Butwal, Birthday gift online Nepal, Surprise gift delivery, Anniversary gift Nepal">
+<meta name="description" content="Send gifts online in Butwal & Nepal. Same day delivery, customized gifts, flowers, chocolates, hampers and more.">
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #fff7f7;
+}
+
+header {
+  background: linear-gradient(90deg, #ff4d6d, #ff758f);
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+nav {
+  background: #ffccd5;
+  padding: 10px;
+  text-align: center;
+}
+
+nav a {
+  margin: 10px;
+  text-decoration: none;
+  color: #b3003c;
+  font-weight: bold;
+}
+
+.container {
+  padding: 20px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 15px;
+  text-align: center;
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.price {
+  color: #e6005c;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+button {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e6005c;
+}
+
+.cart, .checkout, .tracking, .marketing {
+  margin-top: 30px;
+  padding: 20px;
+  background: #ffe5ec;
+  border-radius: 15px;
+}
+
+footer {
+  background: #ff4d6d;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎁 Surprise Gift Nepal</h1>
+  <p>Same Day Gift Delivery in Butwal & All Over Nepal</p>
+</header>
+
+<nav>
+  <a href="#products">Gifts</a>
+  <a href="#cart">Cart</a>
+  <a href="#tracking">Track Order</a>
+  <a href="#marketing">Offers</a>
+</nav>
+
+<div class="container">
+
+<h2 id="products">🎀 Our Gift Collection</h2>
+
+<div class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da">
+<h3>Gift Hamper</h3>
+<p class="price">NPR 2500</p>
+<button onclick="addToCart('Gift Hamper',2500)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587">
+<h3>Chocolates Box</h3>
+<p class="price">NPR 900</p>
+<button onclick="addToCart('Chocolates Box',900)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1526045612212-70caf35c14df">
+<h3>Flower Bouquet</h3>
+<p class="price">NPR 1500</p>
+<button onclick="addToCart('Flower Bouquet',1500)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1519681393784-d120267933ba">
+<h3>Photo Frame</h3>
+<p class="price">NPR 1200</p>
+<button onclick="addToCart('Photo Frame',1200)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1585386959984-a415522316a3">
+<h3>Customized Mug</h3>
+<p class="price">NPR 700</p>
+<button onclick="addToCart('Customized Mug',700)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1607083206968-13611e3d76db">
+<h3>Personalized Keychain</h3>
+<p class="price">NPR 500</p>
+<button onclick="addToCart('Keychain',500)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539">
+<h3>Surprise Box</h3>
+<p class="price">NPR 1800</p>
+<button onclick="addToCart('Surprise Box',1800)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c">
+<h3>Scented Candle</h3>
+<p class="price">NPR 600</p>
+<button onclick="addToCart('Scented Candle',600)">Add to Cart</button>
+</div>
+
+</div>
+
+<!-- CART -->
+<div class="cart" id="cart">
+<h2>🛒 Your Cart</h2>
+<ul id="cartItems"></ul>
+<p><strong>Total: NPR <span id="total">0</span></strong></p>
+</div>
+
+<!-- CHECKOUT -->
+<div class="checkout">
+<h2>📦 Checkout</h2>
+
+<label>Custom Message:</label><br>
+<textarea id="message" rows="3" placeholder="Write your gift message..."></textarea><br><br>
+
+<label><input type="checkbox" id="sameDay"> Same Day Delivery (+NPR 200)</label><br><br>
+
+<label>Payment Method:</label><br>
+<select id="payment">
+<option>eSewa</option>
+<option>Cash on Delivery</option>
+</select><br><br>
+
+<button onclick="checkout()">Place Order</button>
+<p id="orderMsg"></p>
+</div>
+
+<!-- TRACKING -->
+<div class="tracking" id="tracking">
+<h2>📍 Track Your Order</h2>
+<input type="text" placeholder="Enter Order ID">
+<button>Track</button>
+<p>Status: Processing / Out for Delivery / Delivered</p>
+</div>
+
+<!-- MARKETING & REVENUE -->
+<div class="marketing" id="marketing">
+<h2>🔥 Offers & Marketing Strategy</h2>
+<ul>
+<li>📸 Instagram Promotions with reels & giveaways</li>
+<li>💝 Valentine’s & Festival Special Packages</li>
+<li>👩‍💻 Influencer Marketing in Nepal</li>
+<li>📢 Google Ads for “Gift delivery in Butwal”</li>
+<li>💰 Profit margin: 30% – 50% per product</li>
+<li>✨ Extra charge for customization: NPR 200 – 500</li>
+<li>🚚 Delivery charge: NPR 100 – 300</li>
+</ul>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 Surprise Gift Nepal | Birthday & Anniversary Gifts Online</p>
+</footer>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(product, price) {
+  cart.push({product, price});
+  total += price;
+  document.getElementById("total").innerText = total;
+
+  let li = document.createElement("li");
+  li.innerText = product + " - NPR " + price;
+  document.getElementById("cartItems").appendChild(li);
+}
+
+function checkout() {
+  let message = document.getElementById("message").value;
+  let sameDay = document.getElementById("sameDay").checked;
+
+  let finalTotal = total;
+  if (sameDay) finalTotal += 200;
+
+  document.getElementById("orderMsg").innerText =
+  "Order placed! Total: NPR " + finalTotal +
+  " | Message: " + message +
+  " | Payment: " + document.getElementById("payment").value;
+}
+</script>
+
+</body>
+</html>
